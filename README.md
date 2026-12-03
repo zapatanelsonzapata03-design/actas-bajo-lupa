@@ -1,7 +1,7 @@
 # AuditaActas
 
 Sistema de conteo y **auditoría estadística de actas electorales** con datos simulados (contexto Bolivia).
-Proyecto de **Programación II (P2)**, Ingeniería en Sistemas, UNIFRANZ Cochabamba. Docente: Ing. Diego Cárdenas.
+Proyecto de **Probabilidad y Estadistica (P2)**, Ingeniería en Sistemas, UNIFRANZ Cochabamba. Docente: Ing. Diego Cárdenas.
 
 > **Aviso:** es un prototipo académico. No reemplaza a Sirepre ni a SCORC y **no prueba fraude**: solo marca
 > actas que merecen revisión humana. No usa datos personales ni datos reales del OEP.
