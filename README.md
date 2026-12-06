@@ -41,14 +41,14 @@ El visto bueno es una retroalimentación verbal reportada por el equipo, **no un
 | RF6 | Reporte CSV de actas sospechosas con motivo | Implementado y verificado |
 | RF7 | Evaluación del detector (precisión, recall, FP, F1) | Implementado (post-MVP adelantado) |
 | RF8 | Roles (Operador/Auditor/Administrador) y bitácora | Implementado (post-MVP adelantado) |
+| RF9 | Inicio de sesión con usuario y contraseña protegida, roles vinculados a cuenta y gestión básica de usuarios | Incorporado; pendiente de confirmación por CI y prueba en Windows |
 | — | Gráfico de dispersión y chi-cuadrado | Pendiente (post-MVP, no bloquea) |
 
 **Validación de la UI:** ejecutada en Windows 11 limpio el 21/11/2026 con el flujo completo, importación CSV, registro de
 acta, roles y bitácora; capturas en [`docs/evidencias/validacion-ui-windows.md`](docs/evidencias/validacion-ui-windows.md).
 Incluye guardar/cargar la base. Pendiente: probar en el equipo del docente.
 
-**Calidad actual:** `dotnet build` con **0 advertencias y 0 errores**; `dotnet test` con **47 pruebas
-aprobadas**; solución en .NET 8 (probada localmente también con SDK 10.0.400).
+**Calidad histórica (antes del login):** `dotnet build` con **0 advertencias y 0 errores** y `dotnet test` con **47 pruebas aprobadas**. Se han incorporado nuevas pruebas de autenticación; consultar el estado más reciente de [CI](.github/workflows/ci.yml) para verificar la compilación y el total actualizado.
 ## Métricas del objetivo general
 
 Dataset estándar: 2.000 mesas, participación media 0,80, 5 % de fraude, semilla 42.
@@ -78,6 +78,14 @@ El resultado de una elección se arma sumando miles de actas llenadas a mano. Si
 o se llena con números inventados, hoy detectarlo depende de que alguien lo note revisando papeles. AuditaActas
 ofrece (1) una cadena de hashes que revela cualquier alteración posterior y (2) pruebas estadísticas que
 priorizan qué actas revisar. No decide si hubo fraude: entrega indicios para revisión humana.
+
+## Inicio de sesión y contraseñas protegidas
+
+La aplicación ahora solicita **iniciar sesión** antes de mostrar el sistema. En la primera ejecución se configura una cuenta Administrador; **no hay contraseñas predeterminadas**. Los demás usuarios son creados por el administrador, con rol Operador, Auditor o Administrador.
+
+Las contraseñas se almacenan como **hash PBKDF2-HMAC-SHA256 con sal aleatoria**, no como texto claro ni cifrado reversible. También hay cambio de contraseña y bloqueo temporal por intentos fallidos. Los roles ya no se seleccionan libremente desde la ventana principal.
+
+[Manual de inicio de sesión y limitaciones](docs/14-inicio-sesion-y-seguridad.md).
 
 ## Cómo ejecutar
 
@@ -116,7 +124,7 @@ Una alerta es un indicio para revisión humana, no una prueba de fraude.
 | Auditor | Todo lo anterior + auditar, evaluar y exportar (no ve la bitácora) |
 | Administrador | Todo + consultar la bitácora |
 
-El rol Operador **no** accede a la auditoría ni a la exportación (RF8). Es un prototipo: no hay contraseña.
+El rol Operador **no** accede a la auditoría ni a la exportación (RF8). El rol se obtiene de la cuenta **autenticada**; no se puede elegir libremente.
 
 ## Estructura
 
@@ -172,6 +180,7 @@ Suplencias: Alex↔Nelson, Nelson↔Cristian, Cristian↔Alex. Plan de 6 semanas
 11. [Matriz de trazabilidad](docs/11-matriz-trazabilidad.md)
 12. [Observaciones del docente y plan de datos electorales](docs/12-observaciones-docente-y-datos-electorales.md)
 13. [**Refuerzo de Probabilidad y Estadística para la defensa**](docs/13-refuerzo-probabilidad-estadistica.md) — fórmulas resueltas, métricas, gráficos y ejemplo documental de Cochabamba 2021
+14. [**Inicio de sesión, usuarios y contraseñas protegidas**](docs/14-inicio-sesion-y-seguridad.md)
 
 ## Supuestos y pendientes
 - **Entorno:** el proyecto apunta a .NET 8 (`net8.0` / `net8.0-windows`). El CI debe
@@ -184,7 +193,7 @@ Suplencias: Alex↔Nelson, Nelson↔Cristian, Cristian↔Alex. Plan de 6 semanas
   consistencia interna, no validez contra datos reales.
 - La cadena de hashes detecta alteraciones, pero no protege contra un atacante que reescriba toda la base y
   recalcule los hashes. Para producción se necesitaría firma digital y anclaje externo.
-- No hay autenticación con contraseña ni cifrado de la base. Es un prototipo local.
+- Hay autenticación con contraseña protegida por hash, pero **la base SQLite no está cifrada y puede manipularse si alguien tiene acceso al sistema de archivos**. Es un prototipo local.
 - El gráfico de dispersión y chi-cuadrado no están implementados.
 - Mejora prevista para la cadena de hashes: usar HMAC-SHA256 con clave externa y/o
   exportar el último hash como "ancla" fuera de la base (impreso, correo, repositorio
