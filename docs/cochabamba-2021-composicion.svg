@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+<title id="title">Composición de votos emitidos en Cochabamba 2021</title>
+<desc id="desc">Elección de gobernador, publicación oficial del 14 de marzo de 2021: válidos 1.061.981, blancos 58.514, nulos 44.731, total 1.165.226.</desc>
+<rect width="900" height="320" fill="white"/>
+<text x="38" y="35" font-family="Arial" font-size="22" fill="#233044" font-weight="bold">Cochabamba 2021: composición del voto</text>
+<text x="38" y="60" font-family="Arial" font-size="14" fill="#5b6470">Elección de gobernador · TED Cochabamba, 14 de marzo de 2021</text>
+<text x="38" y="105" font-family="Arial" font-size="17" font-weight="bold" fill="#1d2939">1.165.226 votos emitidos</text>
+<rect x="38" y="130" width="748" height="48" rx="4" fill="#a7a7a7"/>
+<rect x="38" y="130" width="681.7" height="48" rx="4" fill="#397b93"/>
+<rect x="719.7" y="130" width="37.6" height="48" fill="#deb457"/>
+<rect x="757.3" y="130" width="28.7" height="48" rx="4" fill="#bf746d"/>
+<g font-family="Arial" font-size="15" fill="#233044">
+<rect x="38" y="210" width="14" height="14" fill="#397b93"/><text x="60" y="223">Válidos: 1.061.981 (91,14 %)</text>
+<rect x="350" y="210" width="14" height="14" fill="#deb457"/><text x="372" y="223">Blancos: 58.514 (5,02 %)</text>
+<rect x="660" y="210" width="14" height="14" fill="#bf746d"/><text x="681" y="223">Nulos: 44.731 (3,84 %)</text>
+</g>
+<text x="38" y="275" font-family="Arial" font-size="13" fill="#555">Fuente: Fuente Directa / Órgano Electoral Plurinacional, 14/03/2021.</text>
+<text x="38" y="295" font-family="Arial" font-size="13" fill="#555">Gráfico descriptivo de resultados oficiales agregados; no se usó para validar el detector.</text>
+</svg>
