@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\AuditaActas.Dominio\AuditaActas.Dominio.csproj" />
+    <ProjectReference Include="..\AuditaActas.Aplicacion\AuditaActas.Aplicacion.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
