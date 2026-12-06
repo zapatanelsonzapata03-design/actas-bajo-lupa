@@ -24,6 +24,8 @@ Según el equipo, el **jueves 26 de noviembre de 2026** el docente indicó prese
 
 El visto bueno es una retroalimentación verbal reportada por el equipo, **no una constancia escrita de aprobación final**. La investigación se realizará primero como análisis documental; **no significa que el software haya auditado actas oficiales**.
 
+**Refuerzo para la defensa:** [Guía de Probabilidad y Estadística con fórmulas, cálculos manuales y gráficos](docs/13-refuerzo-probabilidad-estadistica.md).
+
 **Ruta de investigación:** elegir procesos electorales comparables, registrar votos y participación según fuentes oficiales, calcular porcentajes, construir tablas y gráficos y explicar las limitaciones de cada comparación. Ver [plan de fuentes y análisis electoral](docs/12-observaciones-docente-y-datos-electorales.md).
 
 
@@ -169,6 +171,7 @@ Suplencias: Alex↔Nelson, Nelson↔Cristian, Cristian↔Alex. Plan de 6 semanas
 10. [Guion de demo y defensa](docs/10-guion-demo.md)
 11. [Matriz de trazabilidad](docs/11-matriz-trazabilidad.md)
 12. [Observaciones del docente y plan de datos electorales](docs/12-observaciones-docente-y-datos-electorales.md)
+13. [**Refuerzo de Probabilidad y Estadística para la defensa**](docs/13-refuerzo-probabilidad-estadistica.md) — fórmulas resueltas, métricas, gráficos y ejemplo documental de Cochabamba 2021
 
 ## Supuestos y pendientes
 - **Entorno:** el proyecto apunta a .NET 8 (`net8.0` / `net8.0-windows`). El CI debe
