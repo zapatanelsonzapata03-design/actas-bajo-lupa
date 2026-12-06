@@ -16,8 +16,9 @@ public class FormPrincipal : Form
     private readonly NumericUpDown _fraude = new() { Minimum = 0, Maximum = 50, Value = 5, Width = 50 };
     private readonly NumericUpDown _semilla = new() { Minimum = 0, Maximum = 99999, Value = 42, Width = 65 };
     private readonly ComboBox _nivel = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
-    private readonly ComboBox _rol = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
-    private readonly TextBox _usuario = new() { Width = 110, Text = Environment.UserName };
+    private readonly SesionUsuario _sesion;
+    private readonly UsuarioRepositorio _usuarios;
+    private readonly Button _btnCrearUsuario = new();
 
     private readonly DataGridView _grid = new()
     {
@@ -47,9 +48,11 @@ public class FormPrincipal : Form
     private IReadOnlyList<ResultadoAuditoria> _resultados = Array.Empty<ResultadoAuditoria>();
     private string? _rutaBd;
 
-    public FormPrincipal()
+    public FormPrincipal(SesionUsuario sesion, UsuarioRepositorio usuarios)
     {
-        Text = "AuditaActas (prototipo académico)";
+        _sesion = sesion ?? throw new ArgumentNullException(nameof(sesion));
+        _usuarios = usuarios ?? throw new ArgumentNullException(nameof(usuarios));
+        Text = $"AuditaActas — {_sesion.NombreUsuario} ({_sesion.Rol})";
         Width = 1100;
         Height = 700;
         MinimumSize = new Size(900, 550);
@@ -57,10 +60,6 @@ public class FormPrincipal : Form
 
         _nivel.DataSource = Enum.GetValues<NivelGeografico>();
         _nivel.SelectedItem = NivelGeografico.Departamento;
-        _rol.DataSource = Enum.GetValues<RolUsuario>();
-        _rol.SelectedItem = RolUsuario.Auditor;
-        _rol.SelectedIndexChanged += (_, _) => ActualizarPermisos();
-
         var fila1 = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, WrapContents = false, AutoScroll = true };
         fila1.Controls.Add(Etiqueta("Mesas:"));
         fila1.Controls.Add(_mesas);
@@ -89,10 +88,11 @@ public class FormPrincipal : Form
         fila2.Controls.Add(_btnAuditar);
         fila2.Controls.Add(_btnEvaluacion);
         fila2.Controls.Add(_btnExportar);
-        fila2.Controls.Add(Etiqueta("Usuario:"));
-        fila2.Controls.Add(_usuario);
-        fila2.Controls.Add(Etiqueta("Rol:"));
-        fila2.Controls.Add(_rol);
+        fila2.Controls.Add(Etiqueta($"Sesión: {_sesion.NombreUsuario} ({_sesion.Rol})"));
+        Configurar(_btnCrearUsuario, "Crear usuario", CrearUsuario);
+        fila2.Controls.Add(_btnCrearUsuario);
+        fila2.Controls.Add(Boton("Cambiar contraseña", CambiarContrasena));
+        fila2.Controls.Add(Boton("Cerrar sesión", CerrarSesion));
         fila2.Controls.Add(_btnBitacora);
 
         var barra = new Panel { Dock = DockStyle.Top, Height = 86 };
@@ -124,9 +124,9 @@ public class FormPrincipal : Form
         boton.Click += accion;
     }
 
-    private RolUsuario RolActual => _rol.SelectedItem is RolUsuario rol ? rol : RolUsuario.Auditor;
+    private RolUsuario RolActual => _sesion.Rol;
 
-    private string UsuarioActual => string.IsNullOrWhiteSpace(_usuario.Text) ? "desconocido" : _usuario.Text.Trim();
+    private string UsuarioActual => _sesion.NombreUsuario;
 
     private void Registrar(string accion, string? detalle = null) =>
         _bitacora.Registrar(UsuarioActual, RolActual, accion, detalle);
@@ -139,6 +139,7 @@ public class FormPrincipal : Form
         _btnExportar.Enabled = Permisos.PuedeExportar(RolActual);
         _btnAlterar.Enabled = Permisos.PuedeEjecutarDemoDeAlteracion(RolActual);
         _btnBitacora.Enabled = Permisos.PuedeVerBitacora(RolActual);
+        _btnCrearUsuario.Enabled = RolActual == RolUsuario.Administrador;
 
         _estado.Text = $"Rol {RolActual}: " + (audita
             ? "puede auditar, evaluar y exportar."
@@ -481,6 +482,29 @@ public class FormPrincipal : Form
 
         _estado.Text = $"Reporte exportado a {dialogo.FileName}.";
         Registrar("Exportar reporte", dialogo.FileName);
+    }
+
+    private void CrearUsuario(object? s, EventArgs e)
+    {
+        if (!HayPermiso(RolActual == RolUsuario.Administrador,
+            "Solo el administrador puede crear cuentas.")) return;
+
+        using var dialogo = new FormCrearUsuario(_usuarios, _sesion);
+        if (dialogo.ShowDialog(this) == DialogResult.OK)
+            Registrar("Crear usuario", dialogo.UsuarioCreado);
+    }
+
+    private void CambiarContrasena(object? s, EventArgs e)
+    {
+        using var dialogo = new FormCambiarClave(_usuarios, _sesion);
+        if (dialogo.ShowDialog(this) == DialogResult.OK)
+            Registrar("Cambiar contraseña", "Contraseña actualizada por el titular");
+    }
+
+    private void CerrarSesion(object? s, EventArgs e)
+    {
+        Registrar("Cerrar sesión");
+        Close();
     }
 
     private void MostrarBitacora(object? s, EventArgs e)
