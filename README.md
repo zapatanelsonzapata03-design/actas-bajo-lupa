@@ -1,10 +1,31 @@
-# AuditaActas
+# AuditaActas | Conteo y auditoría estadística de actas electorales
 
-Sistema de conteo y **auditoría estadística de actas electorales** con datos simulados (contexto Bolivia).
-Proyecto de **Probabilidad y Estadistica (P2)**, Ingeniería en Sistemas, UNIFRANZ Cochabamba. Docente: Ing. Diego Cárdenas.
+> **En 30 segundos:** AuditaActas es una aplicación de escritorio en C# y .NET 8 que permite registrar actas electorales **simuladas**, validar sus datos, comprobar modificaciones posteriores mediante hashes SHA-256, calcular totales por recinto, municipio y departamento, y señalar resultados estadísticamente atípicos para revisión humana. **No prueba fraude, no usa datos reales del OEP y no reemplaza a los sistemas electorales oficiales.**
 
-> **Aviso:** es un prototipo académico. No reemplaza a Sirepre ni a SCORC y **no prueba fraude**: solo marca
-> actas que merecen revisión humana. No usa datos personales ni datos reales del OEP.
+**Proyecto académico:** Ingeniería en Sistemas, UNIFRANZ Cochabamba · Probabilidad y Estadística (P2) · Docente registrado: Ing. Diego Cárdenas.
+
+## ¿Qué problema resuelve y cómo lo hace?
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuál es el problema? | Revisar miles de actas manualmente requiere tiempo; detectar registros duplicados, inconsistencias o modificaciones puede ser difícil. |
+| ¿Qué propone? | Un prototipo que centraliza registro, validaciones, cómputo y auditoría estadística. |
+| ¿Cómo funciona? | Generar/importar actas → Validar → Verificar integridad → Computar → Detectar anomalías → Exportar. |
+| ¿Quién lo usa? | Operador, Auditor y Administrador en un entorno académico local. |
+| ¿Qué produce? | Totales electorales, alertas explicadas y un reporte CSV de actas para revisión humana. |
+| ¿Qué límites tiene? | Trabaja con datos simulados: una alerta no prueba fraude y las métricas no están validadas con actas reales. |
+
+## Observaciones del docente y próximos pasos
+
+Según el equipo, el **jueves 26 de noviembre de 2026** el docente indicó presencialmente que el proyecto era interesante y dio un **visto bueno verbal con observaciones**. Solicitó dos mejoras principales:
+
+1. **Complementar la investigación** con elecciones departamentales bolivianas y/o elecciones de otros países, **analizando sus resultados** con fuentes oficiales.
+2. **Ordenar el README** para explicar a primera vista de qué trata el proyecto.
+
+El visto bueno es una retroalimentación verbal reportada por el equipo, **no una constancia escrita de aprobación final**. La investigación se realizará primero como análisis documental; **no significa que el software haya auditado actas oficiales**.
+
+**Ruta de investigación:** elegir procesos electorales comparables, registrar votos y participación según fuentes oficiales, calcular porcentajes, construir tablas y gráficos y explicar las limitaciones de cada comparación. Ver [plan de fuentes y análisis electoral](docs/12-observaciones-docente-y-datos-electorales.md).
+
 
 ## Estado
 
@@ -26,35 +47,6 @@ Incluye guardar/cargar la base. Pendiente: probar en el equipo del docente.
 
 **Calidad actual:** `dotnet build` con **0 advertencias y 0 errores**; `dotnet test` con **47 pruebas
 aprobadas**; solución en .NET 8 (probada localmente también con SDK 10.0.400).
-### Cómo leer la precisión (65,6 %)
-
-La precisión es más baja que el recall porque el fraude es raro: solo el 5 % de las
-mesas (100 de 2.000). Aunque la tasa de falsos positivos sea 2,8 %, ese 2,8 % se aplica
-a las ~1.900 mesas limpias y genera unas 53 alertas falsas, frente a ~95 verdaderas.
-Es un efecto de la tasa base, no un defecto del umbral. El detector se usa para
-priorizar revisión humana, no para decidir fraude; por eso se prioriza el recall.
-
-### Robustez de la evaluación
-
-El detector se evalúa contra el fraude que inyecta el propio simulador (evaluación
-circular). Para reducir ese sesgo, el reporte se repite con varias semillas y distintos
-porcentajes de fraude (ver `docs/06-pruebas.md`). Los resultados de esta tabla
-corresponden a la semilla 42 y no son una garantía sobre datos reales.### Cómo leer la precisión (65,6 %)
-
-La precisión es más baja que el recall porque el fraude es raro: solo el 5 % de las
-mesas (100 de 2.000). Aunque la tasa de falsos positivos sea 2,8 %, ese 2,8 % se aplica
-a las ~1.900 mesas limpias y genera unas 53 alertas falsas, frente a ~95 verdaderas.
-Es un efecto de la tasa base, no un defecto del umbral. El detector se usa para
-priorizar revisión humana, no para decidir fraude; por eso se prioriza el recall.
-
-### Robustez de la evaluación
-
-El detector se evalúa contra el fraude que inyecta el propio simulador (evaluación
-circular). Para reducir ese sesgo, el reporte se repite con varias semillas y distintos
-porcentajes de fraude (ver `docs/06-pruebas.md`). Los resultados de esta tabla
-corresponden a la semilla 42 y no son una garantía sobre datos reales.
-
-
 ## Métricas del objetivo general
 
 Dataset estándar: 2.000 mesas, participación media 0,80, 5 % de fraude, semilla 42.
@@ -74,20 +66,9 @@ Regenérelo con:
 dotnet run --project src/AuditaActas.Evidencia
 ```
 
-### Cómo leer la precisión (65,6 %)
+### Interpretación de la evaluación
 
-La precisión es más baja que el recall porque el fraude es raro: solo el 5 % de las
-mesas (106 de 2.000 en la semilla 42). Aunque la tasa de falsos positivos sea 2,8 %, ese 2,8 % se aplica
-a las ~1.894 mesas limpias y genera unas 53 alertas falsas, frente a 101 verdaderas.
-Es un efecto de la tasa base, no un defecto del umbral. El detector se usa para
-priorizar revisión humana, no para decidir fraude; por eso se prioriza el recall.
-
-### Robustez de la evaluación
-
-El detector se evalúa contra el fraude que inyecta el propio simulador (evaluación
-circular). Para reducir ese sesgo, el reporte se repite con varias semillas y distintos
-porcentajes de fraude (ver `docs/06-pruebas.md`). Los resultados de esta tabla
-corresponden a la semilla 42 y no son una garantía sobre datos reales.
+Las métricas corresponden a actas **sintéticas** evaluadas contra anomalías introducidas por el mismo generador. La precisión depende de la proporción de casos alterados, de los falsos positivos y del umbral empleado. No se pueden extrapolar directamente a elecciones reales: solo permiten evaluar la consistencia de este escenario controlado. Detalles en [pruebas](docs/06-pruebas.md).
 
 ## El problema en 30 segundos
 
@@ -187,6 +168,7 @@ Suplencias: Alex↔Nelson, Nelson↔Cristian, Cristian↔Alex. Plan de 6 semanas
 9. [Manual de usuario](docs/09-manual-usuario.md)
 10. [Guion de demo y defensa](docs/10-guion-demo.md)
 11. [Matriz de trazabilidad](docs/11-matriz-trazabilidad.md)
+12. [Observaciones del docente y plan de datos electorales](docs/12-observaciones-docente-y-datos-electorales.md)
 
 ## Supuestos y pendientes
 - **Entorno:** el proyecto apunta a .NET 8 (`net8.0` / `net8.0-windows`). El CI debe
