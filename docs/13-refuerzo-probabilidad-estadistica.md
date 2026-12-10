@@ -4,7 +4,7 @@
 **Objetivo:** mostrar con fórmulas, ejemplos manuales y evidencia reproducible qué aporta la materia al proyecto.  
 **Datos:** distinguir siempre **ejemplos didácticos**, **actas simuladas del sistema** y **resultados electorales oficiales agregados**.
 
-## 1. Resumen para explicar al ingeniero
+## En resumen
 
 AuditaActas utiliza Probabilidad y Estadística en cuatro momentos:
 
