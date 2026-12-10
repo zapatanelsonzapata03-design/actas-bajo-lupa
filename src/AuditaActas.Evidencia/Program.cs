@@ -9,6 +9,9 @@ CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 
 string raiz = BuscarRaiz();
+if (args.Length > 0 && args[0] == "--tse-brasil-2022")
+    return MostrarMuestraTse(args, raiz);
+
 string carpetaEvidencias = Path.Combine(raiz, "docs", "evidencias");
 Directory.CreateDirectory(carpetaEvidencias);
 
@@ -229,6 +232,37 @@ Console.WriteLine($"Informe escrito en {rutaInforme}");
 return fallos.Count == 0 ? 0 : 1;
 
 static string SiNo(bool valor) => valor ? "sí" : "no";
+
+static int MostrarMuestraTse(string[] argumentos, string raiz)
+{
+    if (argumentos.Length > 2)
+    {
+        Console.Error.WriteLine("Uso: --tse-brasil-2022 [ruta-del-csv]");
+        return 2;
+    }
+
+    try
+    {
+        string ruta = argumentos.Length == 2 ? argumentos[1] : Path.Combine(raiz, MuestraTse2022.Ruta);
+        var secciones = MuestraTse2022.Importar(ruta);
+        Console.WriteLine("TSE | Brasil 2022 | Presidencia, segunda vuelta | Acre, Rio Branco");
+        Console.WriteLine($"Fuente: {MuestraTse2022.Fuente}");
+        Console.WriteLine($"SHA-256 verificado: {MuestraTse2022.Sha256}");
+        Console.WriteLine("Zona/Sección/Local | Habilitados | Emitidos | Blancos | Nulos | 13 Lula | 22 Jair Bolsonaro");
+        foreach (var s in secciones)
+        {
+            var a = s.Acta;
+            Console.WriteLine($"{s.Zona}/{s.Seccion}/{s.LocalVotacion} | {a.Habilitados} | {a.Emitidos} | {a.Blancos} | {a.Nulos} | {a.Votos["13 LULA"]} | {a.Votos["22 JAIR BOLSONARO"]}");
+        }
+        Console.WriteLine($"Total de la muestra: {secciones.Count} secciones, {secciones.Sum(s => s.Acta.Emitidos)} votos emitidos.");
+        return 0;
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
+    {
+        Console.Error.WriteLine($"Importación rechazada: {ex.Message}");
+        return 1;
+    }
+}
 
 static string BuscarRaiz()
 {

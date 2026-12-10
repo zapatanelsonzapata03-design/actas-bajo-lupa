@@ -1,0 +1,5 @@
+ANO_ELEICAO,NR_TURNO,CD_ELEICAO,CD_CARGO_PERGUNTA,SG_UF,CD_MUNICIPIO,NM_MUNICIPIO,NR_ZONA,NR_SECAO,NR_LOCAL_VOTACAO,QT_APTOS,QT_COMPARECIMENTO,QT_ABSTENCOES,QT_VOTOS_13,QT_VOTOS_22,QT_VOTOS_95,QT_VOTOS_96,URL_FONTE
+2022,2,545,1,AC,1392,RIO BRANCO,1,3,1279,185,147,38,48,96,2,1,https://dadosabertos.tse.jus.br/dataset/resultados-2022-boletim-de-urna/resource/fc894e35-4ab9-4ee7-a4e4-fc4658be8348
+2022,2,545,1,AC,1392,RIO BRANCO,1,4,1139,339,259,80,83,167,2,7,https://dadosabertos.tse.jus.br/dataset/resultados-2022-boletim-de-urna/resource/fc894e35-4ab9-4ee7-a4e4-fc4658be8348
+2022,2,545,1,AC,1392,RIO BRANCO,1,5,1031,341,260,81,72,183,3,2,https://dadosabertos.tse.jus.br/dataset/resultados-2022-boletim-de-urna/resource/fc894e35-4ab9-4ee7-a4e4-fc4658be8348
+2022,2,545,1,AC,1392,RIO BRANCO,1,6,1031,343,245,98,72,168,1,4,https://dadosabertos.tse.jus.br/dataset/resultados-2022-boletim-de-urna/resource/fc894e35-4ab9-4ee7-a4e4-fc4658be8348

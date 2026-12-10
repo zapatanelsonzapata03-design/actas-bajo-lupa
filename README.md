@@ -13,9 +13,11 @@
 | ¿Cómo funciona? | Generar/importar actas → Validar → Verificar integridad → Computar → Detectar anomalías → Exportar. |
 | ¿Quién lo usa? | Operador, Auditor y Administrador en un entorno académico local. |
 | ¿Qué produce? | Totales electorales, alertas explicadas y un reporte CSV de actas para revisión humana. |
-| ¿Qué límites tiene? | Trabaja con datos simulados: una alerta no prueba fraude y las métricas no están validadas con actas reales. |
+| ¿Qué límites tiene? | El detector se evalúa con datos simulados. La muestra oficial del TSE se consulta por separado como ejercicio de integridad y conciliación. |
 
 ## Observaciones del docente y próximos pasos
+
+**Muestra oficial por sección:** la segunda vuelta presidencial de Brasil 2022 se puede consultar en una vía de lectura independiente con cuatro boletines de Rio Branco, Acre. La [guía de la muestra TSE](docs/14-muestra-tse-brasil-2022.md) documenta la fuente, la verificación y el comando de importación.
 
 Según el equipo, el **jueves 26 de noviembre de 2026** el docente indicó presencialmente que el proyecto era interesante y dio un **visto bueno verbal con observaciones**. Solicitó dos mejoras principales:
 
