@@ -134,3 +134,56 @@ Esta base se centra en **elecciones nacionales y al Parlamento Europeo**, no en 
 ---
 
 **Nota de alcance:** este documento es un plan documentado; hasta completar y verificar las tablas no se debe decir que se ha realizado una evaluación del detector con datos electorales reales.
+
+---
+
+## 6. Ampliación verificada de evidencia oficial para la pregunta 3 (10 de diciembre de 2026)
+
+**Propósito y procedencia:** esta sección amplía la *pregunta 3 del cuestionario de 52 preguntas* con tres fuentes primarias institucionales. Las cifras electorales se citan con su proceso y momento de publicación; los resultados numéricos señalados como «cálculo» se obtienen mediante operaciones aritméticas sobre esas cifras. **No se ha alimentado el detector de AuditaActas con estas elecciones.**
+
+### 6.1 Datos electorales documentados
+
+| País y proceso | Tipo, fecha de elección y alcance | Información institucional | Cálculo o indicador | Fuente |
+|---|---|---|---|---|
+| Bolivia, Cochabamba 2021 | Elección subnacional, 7 de marzo de 2021; resumen departamental del proceso | 1.352.936 habilitados; 6.481 mesas; 1.061.981 votos válidos; 58.513 blancos; 44.732 nulos | Emitidos reconstruidos = 1.165.226; participación = 86,13 %; abstención ≈ 13,87 % | [OEP / Fuente Directa (26/04/2021)](https://fuentedirecta.oep.org.bo/noticia/cochabamba-cierra-proceso-electoral-con-mas-de-700-nuevas-autoridades-y-una-participacion-del-86/) |
+| Chile, segunda vuelta presidencial 2021 | Elección presidencial, 19 de diciembre de 2021; total nacional informado en archivo institucional | 8.364.481 votos emitidos | No se calcula tasa aquí sin integrar y cotejar el padrón correspondiente en una misma tabla oficial | [SERVEL, archivo histórico](https://archivo.servel.cl/index.php/informationobject/browse?collection=5120&media=print&sort=referenceCode&sortDir=desc&subjects=3675&topLod=0) |
+| México, presidencial 2024 | Elección presidencial, 2 de junio de 2024; cómputos distritales comunicados el 9 de junio | 60.115.184 votos cuantificados; participación publicada 61,04 % de lista nominal | Abstención complementaria ≈ 38,96 % a partir del porcentaje publicado | [INE (09/06/2024)](https://central-estatico.ine.mx/2024/06/09/informa-ine-que-se-computaron-60-millones-115-mil-184-votos-en-la-eleccion-presidencial/) |
+
+**Aclaración boliviana:** las tres cifras de votos se citan tal como las desglosa la nota institucional de cierre del proceso. El total reconstruido debe etiquetarse como *suma aritmética de categorías publicadas*; si se usa para una comparación más fina por cargo o papeleta, se debe obtener antes la tabla consolidada específica correspondiente. La publicación habla de varias autoridades y cargos electos, no de una sola candidatura.
+
+### 6.2 Operaciones reproducibles
+
+Para la fuente OEP de Cochabamba 2021:
+
+```text
+Emitidos reconstruidos = válidos + blancos + nulos
+                      = 1.061.981 + 58.513 + 44.732
+                      = 1.165.226
+
+Participación = (1.165.226 / 1.352.936) × 100
+              ≈ 86,13 %
+
+Abstención = (1.352.936 - 1.165.226) / 1.352.936 × 100
+           ≈ 13,87 %
+```
+
+Para México 2024, usando el **porcentaje oficial redondeado**, no un denominador reconstruido:
+
+```text
+Abstención complementaria (%) = 100 - participación publicada (%)
+                              = 100 - 61,04 = 38,96 %
+```
+
+### 6.3 Interpretación de relevancia para AuditaActas
+
+- Las cifras de 6.481 mesas en Cochabamba, 8.364.481 votos en Chile y 60.115.184 votos en México ejemplifican la **escala** de los registros y la conveniencia de validación, trazabilidad y recuentos verificables. No miden por sí mismas la incidencia de errores ni la necesidad cuantificada de un algoritmo particular.
+- Las sumas de válidos, blancos y nulos y las tasas de participación son operaciones descriptivas que permiten diseñar **controles de consistencia**; no permiten identificar intenciones ni demostrar alteraciones.
+- Las tres elecciones son de **años, niveles territoriales, reglas y denominadores diferentes**. No deben utilizarse para elaborar una clasificación de países o sacar conclusiones causales de sus tasas.
+- El sistema académico **solo ha sido evaluado con datos sintéticos**. Una validación externa requeriría actas desagregadas autorizadas, normalización de variables y un protocolo independiente de revisión humana de las alertas.
+
+### 6.4 Evidencia todavía pendiente
+
+1. Obtener documentos oficiales desagregados **por mesa, cargo y vuelta** cuando legal y técnicamente proceda, y registrar una definición homogénea de la participación.
+2. Verificar la tabla consolidada para cada cargo de Cochabamba 2021 antes de usar los totales para inferencias más específicas.
+3. Repetir las pruebas del programa con datos de prueba independientes y registrar qué controles detectan inconsistencias, sin etiquetar casos reales como fraude.
+4. Documentar la revisión del docente o un evaluador externo; el análisis documental no equivale a aprobación final.
