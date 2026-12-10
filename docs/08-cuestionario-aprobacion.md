@@ -79,20 +79,16 @@ bitácora). El docente y los compañeros son usuarios de la demo y de la documen
 
 ### 3. ¿Qué evidencia demuestra que el problema es real, relevante o necesario?
 
-Hay tres tipos de evidencia, usados con cuidado para no exagerar:
+La necesidad de **registrar, validar, comparar y verificar resultados electorales de forma trazable** se respalda con evidencia institucional verificable. Estas cifras son **contexto**, no pruebas de fraude ni resultados obtenidos por nuestro programa:
 
-1. **Contexto internacional:** la auditoría de la OEA a las elecciones de 2019 documentó la interrupción del
-   TREP al 83,85 %, problemas de cadena de custodia y que más del 5 % de las imágenes de actas pasaron directo
-   al cómputo oficial.
-2. **Volumen y operación real:** el TSE informó que SCORC procesó el 100 % de **35.253 actas** en la segunda
-   vuelta de 2025; revisar eso a mano en plazos cortos es inviable.
-3. **Cobertura del cómputo:** la prensa reportó avances parciales y cierres por departamento, lo que muestra
-   la necesidad de leer resultados parciales con trazabilidad.
+1. **Bolivia, elección subnacional de Cochabamba (7 de marzo de 2021):** el Órgano Electoral Plurinacional (OEP) informó **1.352.936 habilitados**, una participación del **86,13 %** y **6.481 mesas** administradas por **38.886 jurados**. La publicación consigna **1.061.981 votos válidos, 58.513 blancos y 44.732 nulos**. Estos tres tipos de voto suman **1.165.226 emitidos**; al dividir por los habilitados resulta **86,13 %**, con redondeo a dos decimales. Esto permite ejemplificar controles de suma, consistencia y trazabilidad. [Fuente OEP, 26/04/2021](https://fuentedirecta.oep.org.bo/noticia/cochabamba-cierra-proceso-electoral-con-mas-de-700-nuevas-autoridades-y-una-participacion-del-86/).
+2. **Chile, segunda vuelta presidencial (19 de diciembre de 2021):** el archivo histórico del Servicio Electoral (SERVEL) registra **8.364.481 votos emitidos**. La escala del proceso ilustra la utilidad de conservar datos verificables por mesa; no supone que se haya comprobado una irregularidad. [Fuente SERVEL, archivo histórico](https://archivo.servel.cl/index.php/informationobject/browse?collection=5120&media=print&sort=referenceCode&sortDir=desc&subjects=3675&topLod=0).
+3. **México, elección presidencial (2 de junio de 2024):** el Instituto Nacional Electoral (INE) informó **60.115.184 votos cuantificados** en los cómputos distritales y **61,04 %** de participación respecto a la lista nominal. La abstención complementaria calculada con el porcentaje publicado es **38,96 %**. Se trata de un dato de **cómputos distritales**, no de una importación de actas al prototipo. [Fuente INE, 09/06/2024](https://central-estatico.ine.mx/2024/06/09/informa-ine-que-se-computaron-60-millones-115-mil-184-votos-en-la-eleccion-presidencial/).
+4. **Antecedente boliviano sobre procesos y trazabilidad:** el documento [01-problema-y-alcance.md](01-problema-y-alcance.md) §1.4 reúne referencias de auditoría y de cómputo. Las interpretaciones controversiales deben atribuirse a cada fuente y no generalizarse a otros procesos.
 
-**Aclaración obligatoria:** estas fuentes contextualizan el problema; **no** demuestran fraude en 2025 ni
-validan nuestro detector. El prototipo usa datos sintéticos.
+**Límites:** no es válido comparar directamente el 86,13 % de una elección subnacional boliviana con el 61,04 % de una elección presidencial mexicana como si correspondieran a la misma población, reglas o tipo de elección. Tampoco estas cifras indican qué actas son atípicas: para aplicar el z-score por mesa se requieren datos desagregados, un grupo de comparación válido y verificación de calidad. **AuditaActas opera con actas sintéticas; su desempeño con actas reales aún no ha sido validado.**
 
-**Evidencia:** [`01-problema-y-alcance.md`](01-problema-y-alcance.md) §1.4, con enlaces a OEA, OEP y El Deber.
+**Evidencia ampliada:** [análisis comparativo y fórmulas de participación](12-observaciones-docente-y-datos-electorales.md#6-ampliacion-verificada-de-evidencia-oficial-para-la-pregunta-3-10-de-diciembre-de-2026).
 
 ### 4. ¿Qué consecuencias tiene actualmente ese problema?
 
