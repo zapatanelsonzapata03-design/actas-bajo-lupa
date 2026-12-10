@@ -1,4 +1,4 @@
-# Refuerzo de Probabilidad y Estadística para la defensa final de AuditaActas
+# Formulas que se uso de probabilidad y estadística. 
 
 **Preparado:** 6 de diciembre de 2026  
 **Objetivo:** mostrar con fórmulas, ejemplos manuales y evidencia reproducible qué aporta la materia al proyecto.  
