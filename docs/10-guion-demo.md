@@ -6,10 +6,10 @@
 ## 10.1 Antes de entrar (checklist de 5 minutos)
 
 - [ ] `dotnet build` sin errores ni advertencias.
-- [ ] `dotnet test` con 47 pruebas en verde.
+- [ ] `dotnet test` con 56 pruebas en verde.
 - [ ] `dotnet run --project src/AuditaActas.Evidencia` genera el reporte (hacerlo antes de la defensa).
 - [ ] Abrir `docs/evidencias/reporte-verificacion.md` en una pestaña.
-- [ ] Abrir la app con `dotnet run --project src/AuditaActas.UI` y dejarla en la pantalla inicial.
+- [ ] Abrir la app con `dotnet run --project src/AuditaActas.UI`, iniciar sesión con una cuenta de prueba y dejarla en la pantalla principal. Nunca mostrar contraseñas.
 - [ ] Cerrar notificaciones; aumentar el zoom de la terminal y de la app.
 - [ ] Tener a mano `datos/ejemplo_con_errores.csv` para la demo de importación.
 - [ ] Plan B: si la UI falla, mostrar el reporte de evidencias y el CSV; la consola corre en cualquier SO.
@@ -57,7 +57,7 @@ alguien cambia una acta, se rompe el eslabón y sabemos exactamente dónde.”
 
 ### 4:00–5:30 — Auditoría y métricas
 
-1. **Auditar** → lista de sospechosas con puntaje y motivo.
+1. Genere nuevamente el dataset de semilla 42 para restaurar cualquier alteración de demostración. **Auditar** → lista de sospechosas con puntaje y motivo.
 2. Lea un motivo: “Participación atípica (z=…)” o “Apoyo atípico a Candidato A (z=…)”.
 3. Mire la barra inferior: “154 sospechosas de 2.000 | Recall 95,3 % | Falsos positivos 2,8 %”.
 4. **Evaluación del detector** → matriz VP/FP/FN/VN y métricas.
@@ -80,9 +80,9 @@ y 1,2 % de falsos positivos.”
 
 ### 7:15–8:00 — Roles y cierre
 
-1. Cambie **Rol: Operador** → “Auditar”, “Evaluación” y “Exportar” se deshabilitan.
-2. Cambie **Rol: Administrador** → **Bitácora** muestra usuario, rol, acción y hora.
-3. Cierre: “Cada afirmación tiene una prueba o un reporte reproducible: 47 pruebas, build sin advertencias y
+1. Cierre sesión e ingrese con una cuenta **Operador** → “Auditar”, “Evaluación” y “Exportar” se deshabilitan.
+2. Cierre sesión e ingrese con una cuenta **Administrador** → **Bitácora** muestra usuario, rol, acción y hora.
+3. Cierre: “Cada afirmación tiene una prueba o un reporte reproducible: 56 pruebas, build sin advertencias y
    un comando que regenera las métricas. El repositorio incluye las respuestas a las 52 preguntas.”
 
 ## 10.3 Números que debe memorizar
@@ -96,7 +96,7 @@ y 1,2 % de falsos positivos.”
 | Precisión | 65,6 % |
 | Alertas | 154 de 2.000 |
 | Rendimiento | 10.000 actas en **≈34 ms** (meta < 10 s) |
-| Pruebas | **47** |
+| Pruebas | **56** |
 | Tareas | 21, 153 h, 3 personas |
 | Umbral | 3,0 (barrido 2,0–4,0) |
 
@@ -121,7 +121,7 @@ No. Marca indicios para revisión humana. El aviso está en la UI y en el README
 irresponsable.
 
 **“¿Los datos son reales?”**
-No, son sintéticos y reproducibles. No usamos datos personales ni del OEP; el alcance lo prohíbe.
+Las actas analizadas son sintéticas y reproducibles. Las cifras históricas agregadas de elecciones oficiales sirven de contexto; no se auditan actas reales ni datos personales.
 
 **“¿Por qué WinForms y no web?”**
 Es escritorio local, sin servidor ni despliegue, con las tecnologías del curso. La arquitectura está separada:
@@ -133,7 +133,7 @@ probado con datasets pequeños.
 
 **“¿Cómo sé que el reporte no está inventado?”**
 El comando `dotnet run --project src/AuditaActas.Evidencia` regenera el reporte y el CSV desde el código; las
-47 pruebas se ejecutan con `dotnet test`. Todo es reproducible con la semilla 42.
+56 pruebas se ejecutan con `dotnet test`. Todo es reproducible con la semilla 42.
 
 **“¿Qué falta?”**
 El gráfico de dispersión y chi-cuadrado son post-MVP; no bloquean el objetivo. La fecha de defensa está

@@ -24,7 +24,7 @@ Es un prototipo académico de escritorio para **auditar actas electorales simula
 ```bash
 dotnet restore
 dotnet build
-dotnet test          # opcional: 47 pruebas
+dotnet test          # referencia CI del 10/12: 56 pruebas
 dotnet run --project src/AuditaActas.UI
 ```
 
@@ -33,6 +33,12 @@ inicio y presionar **F5**.
 
 Si `dotnet` no se reconoce, instale el SDK y cierre/abra la terminal. Si la app no abre, revise
 `docs/09-manual-usuario.md` §9.9.
+
+### 9.3.1 Acceso y administración de cuentas
+
+En la primera ejecución se abre **Configurar administrador inicial**: cree un usuario de 3 a 32 caracteres permitidos y una contraseña única de 12 a 128 caracteres; confirme y acceda. No existen credenciales predeterminadas. En accesos posteriores use el formulario **Inicio de sesión**. El rol queda asociado a la cuenta. Tras cinco intentos incorrectos se bloquea temporalmente durante 15 minutos. Solo Administrador puede **Crear usuario** y consultar **Bitácora**. Cada usuario puede **Cambiar contraseña** y **Cerrar sesión**; para entrar con otra cuenta vuelva a iniciar la aplicación. No suba `%LOCALAPPDATA%\AuditaActas\usuarios.db` ni credenciales.
+
+Consulte [Inicio de sesión y seguridad](14-inicio-sesion-y-seguridad.md).
 
 ## 9.4 La ventana principal
 
@@ -61,6 +67,8 @@ La barra superior tiene dos filas:
 | **Exportar sospechosas** | Guarda el CSV del reporte. | Auditor/Admin |
 | Usuario / Rol | Identidad de la sesión y permisos. | — |
 | **Bitácora** | Historial de acciones de la sesión. | Administrador |
+| **Crear usuario** | Alta de cuenta con rol y contraseña propia. | Administrador |
+| **Cambiar contraseña / Cerrar sesión** | Gestión de la cuenta actual. | Todos |
 
 La barra inferior muestra el estado: cuántas actas hay, qué se hizo y, cuando corresponde, las métricas.
 
@@ -70,7 +78,7 @@ La barra inferior muestra el estado: cuántas actas hay, qué se hizo y, cuando 
 2. **Verificar integridad:** debe decir “Integridad OK”.
 3. **Alterar 1 acta (demo):** cambia un voto; el estado avisa.
 4. **Verificar integridad:** “Cadena rota en la posición … el acta … no coincide con su hash”; la fila se pinta.
-5. **Resultados:** elija “Departamento” y vea los totales.
+5. **Generar datos** nuevamente para restaurar el escenario reproducible antes de auditar. **Resultados:** elija “Departamento” y vea los totales.
 6. **Auditar:** aparecen las sospechosas; el estado muestra recall/falsos positivos.
 7. **Evaluación del detector:** vea VP/FP/FN/VN y métricas.
 8. **Exportar sospechosas:** guarde el CSV y ábralo en Excel.
@@ -91,8 +99,8 @@ Reglas:
 - `Mesa`, `Habilitados`, `Emitidos`, `Blancos`, `Nulos` y los votos son enteros ≥ 0.
 - `Habilitados` > 0; `Emitidos` ≤ `Habilitados`.
 - `Emitidos` = suma de votos + blancos + nulos.
-- `EsFraudeSimulado`: `1` si es una etiqueta del simulador, `0` si es un acta normal. En una carga real,
-  use `0`.
+- `EsFraudeSimulado`: `1` si es una etiqueta del simulador, `0` si es un acta normal. Para pruebas sin etiqueta,
+  no importe datos reales en este prototipo; use `0` para ejemplos sintéticos sin alteración.
 - La clave `Departamento/Municipio/Recinto/Mesa` no puede repetirse (sin distinguir mayúsculas).
 - Los nombres con comas deben ir entre comillas: `"Partido, Uno"`.
 - El archivo puede tener BOM de UTF-8; el importador lo ignora.
@@ -112,9 +120,10 @@ Ejemplos: `datos/ejemplo_minimo.csv` (3 válidas) y `datos/ejemplo_con_errores.c
 | Evaluación del detector | **No** | Sí | Sí |
 | Exportar sospechosas | **No** | Sí | Sí |
 | Ver bitácora | No | No | **Sí** |
+| Crear usuario | No | No | **Sí** |
+| Cambiar su contraseña / cerrar sesión | Sí | Sí | Sí |
 
-El rol se elige en la barra superior. Es un prototipo: no hay contraseña. Si el rol es Operador, los botones de
-auditoría se deshabilitan y el servicio también rechaza la operación (no es solo cosmético).
+El rol se obtiene de la cuenta autenticada; no se cambia libremente desde la interfaz. Un Operador no puede auditar, evaluar ni exportar. Para cambiar de cuenta cierre sesión y vuelva a ejecutar la aplicación.
 
 ## 9.8 Persistencia y reporte
 
@@ -139,7 +148,7 @@ auditoría se deshabilitan y el servicio también rechaza la operación (no es s
 | “La cadena está rota” | Se alteró un dato después de encadenar | Es el comportamiento esperado; restaure el dato o regenere. |
 | Guardar base falla | El archivo ya tiene esas claves | Guardar en un archivo nuevo. |
 | La evaluación no muestra métricas | El CSV no tiene etiquetas de fraude | Generar datos con el simulador. |
-| No aparece “Bitácora” | Rol distinto de Administrador | Cambiar el rol. |
+| No aparece “Bitácora” | Rol distinto de Administrador | Cerrar sesión e iniciar sesión con una cuenta Administrador. |
 
 ## 9.10 Limitaciones que debe conocer
 
@@ -147,6 +156,11 @@ auditoría se deshabilitan y el servicio también rechaza la operación (no es s
 - No prueba fraude ni reemplaza a Sirepre/SCORC; solo prioriza revisión humana.
 - La cadena de hashes detecta alteraciones, pero no protege contra alguien que reescriba toda la base y
   recalcule los hashes. Para producción haría falta firma digital y anclaje externo.
-- No hay autenticación con contraseña ni cifrado de la base.
+- Hay autenticación local con contraseña protegida; la base SQLite no está cifrada y quien controle el equipo puede modificarla.
 - La UI es Windows; el núcleo y la consola de evidencias son multiplataforma.
 - El gráfico de dispersión y chi-cuadrado no están implementados (post-MVP).
+
+
+## 9.11 Interpretar los resultados
+
+En el escenario estándar (semilla 42, 2.000 mesas, 5 % nominal), el resultado documentado es 106 alteraciones simuladas y 154 alertas: 101 verdaderas y 53 falsas. Recall 95,3 % significa que detecta 101 de 106 alteraciones; precisión 65,6 % indica que 101 de 154 alertas son correctas en ese experimento; tasa FP 2,8 % indica 53 de 1.894 actas sin alteración señaladas. Una alerta es una prioridad de revisión, no un veredicto. Vea [validación estadística final](final/Validacion_Estadistica.md).

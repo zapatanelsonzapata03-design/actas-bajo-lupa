@@ -1,8 +1,23 @@
 # AuditaActas | Conteo y auditoría estadística de actas electorales
 
-> **En 30 segundos:** AuditaActas es una aplicación de escritorio en C# y .NET 8 que permite registrar actas electorales **simuladas**, validar sus datos, comprobar modificaciones posteriores mediante hashes SHA-256, calcular totales por recinto, municipio y departamento, y señalar resultados estadísticamente atípicos para revisión humana. **No prueba fraude, no usa datos reales del OEP y no reemplaza a los sistemas electorales oficiales.**
+> **En 30 segundos:** AuditaActas es una aplicación de escritorio en C# y .NET 8 que permite registrar actas electorales **simuladas**, validar sus datos, comprobar modificaciones posteriores mediante hashes SHA-256, calcular totales por recinto, municipio y departamento, y señalar resultados estadísticamente atípicos para revisión humana. **No prueba fraude, no audita actas reales del OEP y no reemplaza a los sistemas electorales oficiales.**
 
 **Proyecto académico:** Ingeniería en Sistemas, UNIFRANZ Cochabamba · Probabilidad y Estadística (P2) · Docente registrado: Ing. Diego Cárdenas.
+
+## Entrega final del Hito 5
+
+| Entregable | Evidencia |
+|---|---|
+| 1. Solución tecnológica | [Código fuente](src/) y [CI](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/48623412116) |
+| 2. Repositorio | [Código, documentación y datos](datos/) · [Releases](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/releases) |
+| 3. Manual de usuario | [Manual actualizado](docs/09-manual-usuario.md) y [seguridad](docs/14-inicio-sesion-y-seguridad.md) |
+| 4. Manual técnico | [Manual técnico consolidado](docs/final/Manual_Tecnico.md) |
+| 5. Validación estadística | [Informe final](docs/final/Validacion_Estadistica.md), [evidencia](docs/evidencias/) |
+| 6. Video comercial | [Video: estado y acceso](docs/final/Video_Comercial.md) |
+| 7. Presentación y defensa | [Presentación final PPTX](docs/final/Defensa_Actas_Bajo_Lupa.pptx), [guion](docs/10-guion-demo.md) |
+| 8. Aportes individuales | [Tres informes con evidencias y PDF](docs/aportes/) |
+
+**Moodle:** cada integrante entrega el enlace de este repositorio y su propio informe individual. El proyecto trabaja con actas simuladas; no afirma fraude. No publicar credenciales, bases de usuarios ni información privada.
 
 ## ¿Qué problema resuelve y cómo lo hace?
 
@@ -41,14 +56,14 @@ El visto bueno es una retroalimentación verbal reportada por el equipo, **no un
 | RF6 | Reporte CSV de actas sospechosas con motivo | Implementado y verificado |
 | RF7 | Evaluación del detector (precisión, recall, FP, F1) | Implementado (post-MVP adelantado) |
 | RF8 | Roles (Operador/Auditor/Administrador) y bitácora | Implementado (post-MVP adelantado) |
-| RF9 | Inicio de sesión con usuario y contraseña protegida, roles vinculados a cuenta y gestión básica de usuarios | Incorporado; pendiente de confirmación por CI y prueba en Windows |
+| RF9 | Inicio de sesión con usuario y contraseña protegida, roles vinculados a cuenta y gestión básica de usuarios | Implementado y verificado por CI; interacción de UI a comprobar en Windows |
 | — | Gráfico de dispersión y chi-cuadrado | Pendiente (post-MVP, no bloquea) |
 
 **Validación de la UI:** ejecutada en Windows 11 limpio el 21/11/2026 con el flujo completo, importación CSV, registro de
 acta, roles y bitácora; capturas en [`docs/evidencias/validacion-ui-windows.md`](docs/evidencias/validacion-ui-windows.md).
 Incluye guardar/cargar la base. Pendiente: probar en el equipo del docente.
 
-**Calidad histórica (antes del login):** `dotnet build` con **0 advertencias y 0 errores** y `dotnet test` con **47 pruebas aprobadas**. Se han incorporado nuevas pruebas de autenticación; consultar el estado más reciente de [CI](.github/workflows/ci.yml) para verificar la compilación y el total actualizado.
+**Calidad verificada (10/12/2026):** compilación con **0 advertencias y 0 errores**, **56 pruebas aprobadas** y reporte generado. [Ver ejecución de CI](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/48623412116).
 ## Métricas del objetivo general
 
 Dataset estándar: 2.000 mesas, participación media 0,80, 5 % de fraude, semilla 42.
@@ -76,7 +91,7 @@ Las métricas corresponden a actas **sintéticas** evaluadas contra anomalías i
 
 El resultado de una elección se arma sumando miles de actas llenadas a mano. Si un acta se altera, se duplica
 o se llena con números inventados, hoy detectarlo depende de que alguien lo note revisando papeles. AuditaActas
-ofrece (1) una cadena de hashes que revela cualquier alteración posterior y (2) pruebas estadísticas que
+ofrece (1) una cadena de hashes que detecta alteraciones parciales posteriores y (2) pruebas estadísticas que
 priorizan qué actas revisar. No decide si hubo fraude: entrega indicios para revisión humana.
 
 ## Inicio de sesión y contraseñas protegidas
@@ -95,7 +110,7 @@ Visual Studio 2022 con la carga de trabajo *Desarrollo de escritorio de .NET*.
 ```bash
 dotnet restore
 dotnet build
-dotnet test                                   # 47 pruebas (xUnit)
+dotnet test                                   # 56 pruebas (xUnit)
 dotnet run --project src/AuditaActas.UI       # abre la aplicación (solo Windows)
 dotnet run --project src/AuditaActas.Evidencia # regenera el reporte de evidencias
 ```
@@ -109,8 +124,8 @@ Auditar → Evaluación → Exportar.
 
 | Reporte | Contenido |
 | ------- | --------- |
-| `docs/evidencias/reporte-verificacion.md` | Parámetros de la corrida, matriz de confusión, sensibilidad al umbral, resultados con varias semillas, intervalo de confianza del recall |
-| CSV de actas sospechosas | Clave completa, z de participación y de apoyo, puntaje, motivo y estado de revisión |
+| `docs/evidencias/reporte-verificacion.md` | Parámetros de la corrida, matriz de confusión, sensibilidad al umbral, resultados del escenario estándar y barrido de umbral |
+| CSV de actas sospechosas | Clave completa, z de participación y de apoyo, puntaje y motivo |
 | Cómputo (RF4) | Totales por recinto, municipio, departamento y nacional, con verificación de cuadre |
 
 Todo es reproducible con `dotnet run --project src/AuditaActas.Evidencia`.
@@ -150,7 +165,7 @@ AuditaActas/
 │  ├─ AuditaActas.Infraestructura/    # CSV y SQLite
 │  ├─ AuditaActas.UI/                 # WinForms (sin lógica de negocio)
 │  └─ AuditaActas.Evidencia/          # consola que genera el reporte reproducible
-└─ tests/AuditaActas.Tests/           # xUnit (47 pruebas)
+└─ tests/AuditaActas.Tests/           # xUnit (56 pruebas)
 ```
 
 ## Equipo

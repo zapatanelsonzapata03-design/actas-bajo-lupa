@@ -77,7 +77,7 @@ En `tests/AuditaActas.Tests/AutenticacionTests.cs` se añadieron pruebas para:
 - Bloqueo después de intentos fallidos.
 - Cambio de contraseña y rechazo de la contraseña anterior.
 
-El estado de compilación y pruebas debe confirmarse en el workflow de GitHub Actions de la versión modificada.
+GitHub Actions del 10/12/2026 confirmó 56 pruebas aprobadas, 0 errores y 0 advertencias: [ejecución](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/48623412116). La interacción de cada formulario debe comprobarse al presentar en Windows.
 
 ## Límites y riesgos declarados
 

@@ -20,7 +20,7 @@
 | Rendimiento | 10.000 actas en < 10 s | Stopwatch + xUnit | `RendimientoTests` |
 | Manual/UI | Flujo completo, permisos visibles, exportación | Guion de demo | [`10-guion-demo.md`](10-guion-demo.md) |
 
-## 6.3 Suite automatizada: 47 pruebas
+## 6.3 Suite automatizada: 56 pruebas (47 originales y 9 adicionales)
 
 | Archivo | Pruebas | Qué cubre |
 |---|---:|---|
@@ -36,21 +36,22 @@
 | `BitacoraTests.cs` | 4 | Bitácora de sesión, SQLite, conteo/claves, duplicado en repositorio |
 | `InfraestructuraTests.cs` | 8 | SQLite, CSV ida/vuelta, filas inválidas, comillas/comas, encabezado, no numérico, vacío |
 | `RendimientoTests.cs` | 1 | 10.000 actas < 10 s |
-| **Total** | **47** | |
+| `AutenticacionTests.cs` | 9 | Hash salado, inicio de sesión, permisos, bloqueo y cambio de clave |
+| **Total** | **56** | |
 
 ## 6.4 Cómo ejecutar
 
 ```bash
 dotnet restore
 dotnet build              # 0 advertencias, 0 errores
-dotnet test               # 47 pruebas aprobadas
+dotnet test               # 56 pruebas aprobadas
 dotnet run --project src/AuditaActas.Evidencia   # genera docs/evidencias/reporte-verificacion.md
 ```
 
 Salida esperada de `dotnet test`:
 
 ```
-Correctas! - Con error: 0, Superado: 47, Omitido: 0, Total: 47
+GitHub Actions 10/12/2026: Total tests: 56; Passed: 56; build 0 warnings / 0 errors
 ```
 
 El CI (`.github/workflows/ci.yml`) repite `restore`, `build -warnaserror`, `test`, evidencia y publica el
@@ -92,7 +93,7 @@ Esa limitación se declara en la UI, el README y la defensa.
 - [x] **RF8:** el Operador no audita; solo el Administrador ve la bitácora (`SeguridadTests`).
 - [x] **RF8:** la bitácora guarda usuario, rol, acción y hora (`BitacoraTests`).
 - [x] **RNF2:** 10.000 actas auditadas en < 10 s (`RendimientoTests`, ≈34 ms).
-- [x] **RNF7:** build sin advertencias y 47 pruebas en verde.
+- [x] **RNF7:** build sin advertencias y 56 pruebas en verde.
 - [x] **RNF4:** la demo se reproduce con el README y la semilla 42.
 
 ## 6.7 Datos de prueba
@@ -112,7 +113,7 @@ Esa limitación se declara en la UI, el README y la defensa.
 | Interacción real de la UI (clics, layout) | Un botón puede fallar en otra resolución | Demo manual, layout con `Dock`/`AutoScroll`, guion de demo |
 | Gráfico ScottPlot | No implementado (T18) | Post-MVP; no afecta el objetivo |
 | Datos reales del OEP | Sin permisos y fuera de alcance | Se declara; no se usan datos personales |
-| Autenticación real y cifrado | Prototipo local | Se declara como límite; roles simples |
+| Autenticación real y cifrado | Prototipo local | Autenticación local y roles persistidos; cifrado de la base y controles empresariales fuera del alcance |
 | Ataque con control total del archivo | La cadena se puede recalcular | Firma digital/anclaje externo para producción |
 | Pruebas de carga concurrente | Un solo usuario local | Fuera de alcance (sin servidor) |
 
@@ -121,8 +122,11 @@ Esa limitación se declara en la UI, el README y la defensa.
 Un cambio está terminado cuando:
 
 1. `dotnet build` no tiene errores ni advertencias.
-2. `dotnet test` pasa (47+ pruebas, 0 fallos).
+2. `dotnet test` pasa (56 pruebas, 0 fallos).
 3. Se agregó o actualizó al menos una prueba si cambió la lógica.
 4. La UI sigue sin lógica de negocio.
 5. La documentación afectada se actualizó (requisito, plan, README o guion).
 6. Otro integrante revisó el PR y respondió la lista de verificación.
+
+
+**Evidencia actualizada:** [CI del 10/12/2026](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/48623412116). El archivo histórico de verificación contiene un escenario estándar con semilla 42 y barrido de umbrales; no debe afirmarse que contiene intervalos de confianza o una validación externa.

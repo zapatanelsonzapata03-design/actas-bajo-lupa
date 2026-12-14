@@ -48,7 +48,7 @@ es el mecanismo reproducible para que el docente compruebe las métricas.
 | `AuditaActas.Aplicacion` | net8.0 | Casos de uso y cálculos | `GeneradorService.cs`, `CadenaHashService.cs`, `ComputoService.cs`, `Estadistica.cs`, `AuditoriaService.cs`, `EvaluacionService.cs`, `RegistroService.cs`, `BitacoraService.cs` |
 | `AuditaActas.Infraestructura` | net8.0 | CSV y SQLite | `ActaCsv.cs`, `ReporteCsv.cs`, `ActaRepositorio.cs` |
 | `AuditaActas.UI` | net8.0-windows | Interfaz WinForms | `FormPrincipal.cs`, `FormActa.cs`, `FormBitacora.cs`, `Program.cs` |
-| `AuditaActas.Tests` | net8.0 | Pruebas xUnit | 12 archivos, 47 pruebas |
+| `AuditaActas.Tests` | net8.0 | Pruebas xUnit | 13 archivos, 56 pruebas (CI 10/12) |
 | `AuditaActas.Evidencia` | net8.0 | Reporte reproducible de verificación | `Program.cs` |
 | `datos/` | — | CSV de ejemplo | `ejemplo_minimo.csv`, `ejemplo_con_errores.csv` |
 
@@ -85,7 +85,7 @@ es el mecanismo reproducible para que el docente compruebe las métricas.
 
 ### Flujo E — Roles y bitácora
 
-1. La UI selecciona usuario y rol (Operador/Auditor/Administrador).
+1. FormLogin autentica una cuenta local; FormPrincipal recibe una sesión con rol persistido (Operador/Auditor/Administrador).
 2. `Permisos` decide qué botones se habilitan y los métodos vuelven a verificar antes de ejecutar.
 3. `BitacoraService` registra cada acción en memoria; al guardar, se copia a la tabla `bitacora`.
 
@@ -150,7 +150,7 @@ CREATE TABLE bitacora (
 | D7 | CSV como intercambio | Excel binario, PDF | Legible, versionable, sin dependencias y abrible en Excel. |
 | D8 | Código WinForms sin diseñador | `.Designer.cs` | Menos archivos, revisable en PR, sin problemas de merge; el layout es explícito. |
 | D9 | Evaluación con etiquetas del simulador | Validación con datos reales | No hay datos reales disponibles ni permiso; el simulador permite medir y auditar el método. |
-| D10 | Roles simples en memoria + bitácora SQLite | ASP.NET Identity, OAuth | El prototipo es local y académico; autenticación real está fuera de alcance. |
+| D10 | Autenticación local PBKDF2 + roles de sesión + bitácora SQLite | ASP.NET Identity, OAuth | El prototipo es local y académico; la autenticación es local; un servicio de identidad empresarial queda fuera de alcance. |
 
 **MathNet.Numerics** se retiró de las dependencias: estaba reservado para chi-cuadrado, que no se implementa. Se agregará
 solo si esa prueba entra al alcance.
@@ -201,7 +201,7 @@ No hay APIs, credenciales, servidores ni permisos externos.
 - Actas de solo inserción: el repositorio no expone edición ni borrado.
 - `clave UNIQUE` y validaciones para evitar duplicados e inconsistencias.
 - Cadena SHA-256 que detecta cambios accidentales o parciales.
-- Roles y bitácora con usuario, rol, acción y hora UTC.
+- Roles fijados por la sesión y bitácora con usuario, rol, acción y hora UTC. La primera cuenta se configura localmente; no hay claves predeterminadas.
 - Datos sintéticos: no hay información personal.
 
 **Límites que se declaran en la defensa**
@@ -209,7 +209,7 @@ No hay APIs, credenciales, servidores ni permisos externos.
 - La cadena detecta alteraciones, pero **no** protege contra un atacante que tenga control total del archivo y
   recalcule todos los hashes. Para producción se necesitaría firma digital y anclaje externo (por ejemplo,
   publicar el hash raíz en un medio independiente).
-- No hay autenticación con contraseña; el rol se elige en la interfaz. Es un prototipo académico.
+- Existe autenticación local mediante PBKDF2-HMAC-SHA256; el rol sale de la cuenta autenticada. La base local de cuentas no está cifrada. No sustituye controles empresariales.
 - SQLite no está cifrado. No se deben cargar datos personales o reales.
 - La bitácora se persiste al guardar la base; si la aplicación se cierra sin guardar, queda solo en memoria.
 - El reporte puede contener actas con fraude inyectado (etiqueta del simulador); no son datos reales.
@@ -245,3 +245,8 @@ AuditaActas/
 - `Directory.Build.props` activa `Nullable` e `ImplicitUsings`; el build debe quedar sin advertencias.
 - `dotnet test` y el reporte de evidencias se ejecutan en CI (`.github/workflows/ci.yml`).
 - Cualquier decisión nueva se agrega a la tabla §3.5 y se refleja en el README.
+
+
+## 3.12 Actualización RF9: autenticación y datos históricos
+
+La aplicación inicia con `FormLogin`; `UsuarioRepositorio` almacena hashes PBKDF2 y roles en SQLite independiente de actas. `ClavesSeguras` deriva/verifica contraseñas; `FormCrearUsuario` y `FormCambiarClave` gestionan cuentas. Consulte [seguridad](14-inicio-sesion-y-seguridad.md). `ResultadosHistoricos.cs` contiene agregados oficiales de Bolivia, Chile y México separados del modelo por mesa: no alimenta el detector ni acredita auditoría real.
