@@ -179,6 +179,12 @@ AuditaActas/
 Suplencias: Alex↔Nelson, Nelson↔Cristian, Cristian↔Alex. Plan de 6 semanas y 153 h en
 [`docs/04-plan-gantt.md`](docs/04-plan-gantt.md).
 
+## Video comercial (Demo Day)
+
+[**Ver video de presentación de AuditaActas Bajo Lupa (Google Drive)**](https://drive.google.com/file/d/1tBf8m-gb22-KvQ__M2yRVKPJZ3I53F1K/view?usp=drive_link)
+
+El enlace fue proporcionado por un integrante del equipo para la entrega académica. **Pendiente de comprobar:** acceso de solo lectura para el docente, reproducción y duración exigida de 3 a 5 minutos. No se incluye el archivo de video en el repositorio.
+
 ## Documentación
 
 1. [Problema y alcance](docs/01-problema-y-alcance.md)
