@@ -1,10 +1,10 @@
 # Manual técnico — Actas Bajo Lupa
 
-**Versión de entrega:** 1.0.0 · Probabilidad y Estadística, UNIFRANZ Cochabamba
+**Versión de entrega:** 1.0.1 · Probabilidad y Estadística, UNIFRANZ Cochabamba
 
 ## 1. Propósito y alcance
 
-AuditaActas es una aplicación académica de escritorio para registrar actas sintéticas, validar consistencia, comprobar integridad, sumar resultados por nivel geográfico y priorizar revisión de valores atípicos. No recibe votos ciudadanos ni certifica fraude. Los resultados electorales oficiales agregados son únicamente contexto documental separado.
+AuditaActas es una aplicación académica de escritorio para registrar actas sintéticas y conteos públicos reales por mesa, validar consistencia, comprobar integridad, sumar resultados por nivel geográfico y priorizar revisión de valores atípicos. No recibe votos ciudadanos ni certifica fraude. Los resultados históricos agregados son contexto documental; la segunda vuelta de Bolivia 2025 es una prueba funcional adicional con conteos por mesa.
 
 ## 2. Arquitectura y requisitos
 
@@ -49,7 +49,7 @@ En Visual Studio, abrir AuditaActas.sln y seleccionar AuditaActas.UI como proyec
 
 ## 6. Seguridad y persistencia
 
-ActaRepositorio guarda las actas y conserva orden; UsuarioRepositorio utiliza una base local separada de cuentas. PBKDF2-HMAC-SHA256 (600.000 iteraciones, sal 32 bytes, derivación 32 bytes) y comparación en tiempo constante. Bloqueo de 15 minutos tras 5 fallos. La sesión fija rol; Operador registra, Auditor puede auditar/exportar, Administrador gestiona cuentas y bitácora. La base no está cifrada ni protegida de quien controla los archivos. No publique usuarios.db, contraseñas, archivos de actas reales ni datos personales. [Detalle de seguridad](../14-inicio-sesion-y-seguridad.md).
+ActaRepositorio guarda las actas y conserva orden; UsuarioRepositorio utiliza una base local separada de cuentas. PBKDF2-HMAC-SHA256 (600.000 iteraciones, sal 32 bytes, derivación 32 bytes) y comparación en tiempo constante. Bloqueo de 15 minutos tras 5 fallos. La sesión fija rol; Operador registra, Auditor puede auditar/exportar, Administrador gestiona cuentas y bitácora. La base no está cifrada ni protegida de quien controla los archivos. No publique usuarios.db, contraseñas, actas privadas ni datos personales. [Detalle de seguridad](../14-inicio-sesion-y-seguridad.md).
 
 ## 7. Verificación y mantenimiento
 
@@ -58,3 +58,7 @@ ActaRepositorio guarda las actas y conserva orden; UsuarioRepositorio utiliza un
 ## 8. Equipo
 
 Alex Cristhian Vásquez Pérez: arquitectura, coordinación e integración. Nelson Alejandro Zapata Jiménez: simulación, estadística y evaluación. Cristián García Bustamante: UI, calidad, reportes y aportes adicionales de autenticación e investigación. Los aportes verificables están en [informes individuales](../aportes/).
+
+## 9. Prueba funcional con datos reales
+
+[Bolivia 2025, segunda vuelta](Prueba_Eleccion_Real_2025.md): conteos por 35.253 mesas, subconjunto Sacaba de 668 mesas. La clase `PruebaEleccionReal` comprueba ambas importaciones, conciliación de totales, integridad, almacenamiento y recuperación SQLite, exportación/reimportación CSV y reporte. [Ejecución CI aprobada](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/49190123461), [archivos generados](../evidencias/eleccion_real/). Se conserva la separación entre validación funcional real y evaluación estadística sintética del detector.

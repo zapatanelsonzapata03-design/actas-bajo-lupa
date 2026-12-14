@@ -62,3 +62,17 @@ Para reconstruir los CSV de origen, desde la raíz ejecutar `python scripts/prep
 ## Interpretación y límites
 
 Los votos reales permiten contrastar cómputo y reproducibilidad. Una alerta estadística puede reflejar participación o patrones de preferencia legítimos y no es evidencia suficiente de irregularidad. No se calculan precisión, recall, exactitud ni tasa de falsos positivos sin una referencia independiente. La cadena comienza al importar, no certifica la autenticidad de las actas electorales anteriores. No se cambia la calibración sintética ni se presentan las métricas de la simulación como desempeño real.
+
+## Resultado ejecutado y bases listas para cargar
+
+[GitHub Actions: ejecución 49190123461](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/49190123461) — **éxito**, 56 pruebas unitarias existentes y las 12 verificaciones adicionales ejecutadas con los mismos servicios C# de la interfaz. Se importaron todos los registros sin errores; las bases guardadas conservaron todas las actas y hashes, y las exportaciones CSV se reimportaron sin rechazos. Se descargó el artefacto del CI y se publicó directamente (no se recreó la DB con otro motor). Se comprobó además `PRAGMA integrity_check` de ambas bases, igualdad registro a registro con el CSV exportado, cadena SHA-256 completa y ausencia de tablas de usuarios o entradas de bitácora.
+
+| Archivo generado por CI | Descargar |
+|---|---|
+| Base mundial SQLite (descomprimir antes de Cargar base) | [ZIP](../evidencias/eleccion_real/bolivia_2025_2v_mundial_db.zip) |
+| Base de Sacaba SQLite (Cargar base directamente) | [DB](../evidencias/eleccion_real/bolivia_2025_2v_sacaba.db) |
+| Actas exportadas mundial y Sacaba | [Mundial](../evidencias/eleccion_real/actas_exportadas_mundial.csv) · [Sacaba](../evidencias/eleccion_real/actas_exportadas_sacaba.csv) |
+| Alertas para revisión humana | [Mundial](../evidencias/eleccion_real/alertas_revision_mundial.csv) · [Sacaba](../evidencias/eleccion_real/alertas_revision_sacaba.csv) |
+| Resultado de ejecución | [Informe generado](../evidencias/eleccion_real/resultado_prueba_real.md) |
+
+El umbral 3,0 produjo 1.237 alertas de 35.253 mesas (3,51 %) y nueve alertas de 668 en Sacaba (1,35 %). Se trata de tasas de alertas, **no tasas de fraude ni falsos positivos**. La UI no se operó en vivo en esta ejecución; los servicios de importación, guardado/carga y exportación compartidos con la UI se ejecutaron realmente en Windows mediante CI.

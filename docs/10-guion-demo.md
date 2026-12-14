@@ -32,7 +32,7 @@
 > “El sistema tiene tres roles: Operador carga, Auditor analiza, Administrador controla. El flujo es:
 > generar o importar actas → verificar integridad → computar → auditar → exportar. El MVP incluye datos
 > reproducibles, validaciones, hash, cómputo, z-score y reporte. Después agregamos evaluación y roles.
-> Lo que **no** hacemos: votación, OCR, datos reales, web, conclusiones legales.”
+> Lo que **no** hacemos: votación, OCR, autenticación de actas originales, web, conclusiones legales.”
 
 Muestre el README o el índice de docs si quiere respaldo.
 
@@ -121,7 +121,7 @@ No. Marca indicios para revisión humana. El aviso está en la UI y en el README
 irresponsable.
 
 **“¿Los datos son reales?”**
-Las actas analizadas son sintéticas y reproducibles. Las cifras históricas agregadas de elecciones oficiales sirven de contexto; no se auditan actas reales ni datos personales.
+El escenario original es sintético. Ahora también se importan los resultados públicos por mesa de la segunda vuelta de Bolivia 2025; se prueban totales, integridad posterior a la importación, guardado y exportación. No se autentican actas originales ni se identifican electores. [Prueba real](final/Prueba_Eleccion_Real_2025.md).
 
 **“¿Por qué WinForms y no web?”**
 Es escritorio local, sin servidor ni despliegue, con las tecnologías del curso. La arquitectura está separada:
@@ -144,7 +144,7 @@ Que el detector no alcanzara las métricas. Se mitigó con dos tipos de fraude, 
 resultado (95,3 % / 2,8 %) deja margen.
 
 **“¿Qué harían con más tiempo?”**
-Gráfico de dispersión, chi-cuadrado, PDF y, sobre todo, validación con datos reales anonimizados y permisos.
+Gráfico de dispersión, chi-cuadrado, PDF y, sobre todo, validación del detector con datos reales etiquetados y autorizados.
 No agregaríamos ML sin datos.
 
 ## 10.5 Plan B si algo falla

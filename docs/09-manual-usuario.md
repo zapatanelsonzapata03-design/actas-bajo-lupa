@@ -2,7 +2,7 @@
 
 ## 9.1 Qué es AuditaActas
 
-Es un prototipo académico de escritorio para **auditar actas electorales simuladas**. Hace tres cosas:
+Es un prototipo académico de escritorio para **revisar actas electorales simuladas y conteos públicos reales por mesa**. Hace tres cosas:
 
 1. **Verifica integridad:** si un acta cambió después de registrarse, lo detecta y dice cuál.
 2. **Calcula resultados** por recinto, municipio, departamento y país.
@@ -99,8 +99,7 @@ Reglas:
 - `Mesa`, `Habilitados`, `Emitidos`, `Blancos`, `Nulos` y los votos son enteros ≥ 0.
 - `Habilitados` > 0; `Emitidos` ≤ `Habilitados`.
 - `Emitidos` = suma de votos + blancos + nulos.
-- `EsFraudeSimulado`: `1` si es una etiqueta del simulador, `0` si es un acta normal. Para pruebas sin etiqueta,
-  no importe datos reales en este prototipo; use `0` para ejemplos sintéticos sin alteración.
+- `EsFraudeSimulado`: `1` si es una etiqueta del simulador, `0` si no hay alteración simulada etiquetada. Para datos reales públicos use `0`: no significa que se haya verificado ausencia de fraude.
 - La clave `Departamento/Municipio/Recinto/Mesa` no puede repetirse (sin distinguir mayúsculas).
 - Los nombres con comas deben ir entre comillas: `"Partido, Uno"`.
 - El archivo puede tener BOM de UTF-8; el importador lo ignora.
@@ -152,7 +151,7 @@ El rol se obtiene de la cuenta autenticada; no se cambia libremente desde la int
 
 ## 9.10 Limitaciones que debe conocer
 
-- Es un **prototipo académico** con datos sintéticos; no use datos personales ni reales.
+- Es un **prototipo académico** con datos sintéticos y conteos oficiales públicos por mesa; no use datos personales ni actas privadas.
 - No prueba fraude ni reemplaza a Sirepre/SCORC; solo prioriza revisión humana.
 - La cadena de hashes detecta alteraciones, pero no protege contra alguien que reescriba toda la base y
   recalcule los hashes. Para producción haría falta firma digital y anclaje externo.
@@ -164,3 +163,7 @@ El rol se obtiene de la cuenta autenticada; no se cambia libremente desde la int
 ## 9.11 Interpretar los resultados
 
 En el escenario estándar (semilla 42, 2.000 mesas, 5 % nominal), el resultado documentado es 106 alteraciones simuladas y 154 alertas: 101 verdaderas y 53 falsas. Recall 95,3 % significa que detecta 101 de 106 alteraciones; precisión 65,6 % indica que 101 de 154 alertas son correctas en ese experimento; tasa FP 2,8 % indica 53 de 1.894 actas sin alteración señaladas. Una alerta es una prioridad de revisión, no un veredicto. Vea [validación estadística final](final/Validacion_Estadistica.md).
+
+## Demostración con datos reales (Bolivia 2025)
+
+Descargue [la base de Sacaba](evidencias/eleccion_real/bolivia_2025_2v_sacaba.db) o [la base mundial comprimida](evidencias/eleccion_real/bolivia_2025_2v_mundial_db.zip), extraiga el archivo `.db` en el segundo caso y elija **Cargar base**. Se deben cargar 668 o 35.253 mesas, respectivamente. Use **Verificar integridad**; después, **Resultados**, nivel Nacional, para totalizar todas las filas importadas. Para probar desde CSV, use la base correspondiente en [datos/reales](../datos/reales/), **Importar CSV**, **Guardar base** a un archivo nuevo y **Cargar base**. Con rol Auditor o Administrador, audite y exporte las alertas. El informe de evaluación de fraude permanece sin métricas: no hay etiquetas verificadas. [Procedimiento paso a paso](final/Prueba_Eleccion_Real_2025.md).

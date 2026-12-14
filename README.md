@@ -23,7 +23,7 @@
 
 - **35.253 mesas**, 7.936.515 habilitados y 6.771.811 votos emitidos (ámbito mundial). La base de demostración de Sacaba contiene 668 mesas.
 - [CSV completo](datos/reales/bolivia_2025_2v_mundial.csv) · [CSV de Sacaba](datos/reales/bolivia_2025_2v_sacaba.csv) · [Procedimiento y fuentes](docs/final/Prueba_Eleccion_Real_2025.md).
-- Prueba reproducible: `dotnet run --project src/AuditaActas.Evidencia`. Se generan bases SQLite, CSV reimportado y reportes de alertas utilizando los mismos servicios de la aplicación.
+- [Base SQLite mundial (ZIP)](docs/evidencias/eleccion_real/bolivia_2025_2v_mundial_db.zip) · [Base SQLite Sacaba (.db)](docs/evidencias/eleccion_real/bolivia_2025_2v_sacaba.db) · [Resultados de la prueba](docs/evidencias/eleccion_real/resultado_prueba_real.md) · [Exportaciones completas](docs/evidencias/eleccion_real/).\n- Prueba reproducible: `dotnet run --project src/AuditaActas.Evidencia`. [CI aprobado](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/49190123461): 56 pruebas existentes y 12 verificaciones funcionales nuevas (6 por escenario). Importación, cómputo, SQLite, exportación y cadena de hashes correctos. Las alertas fueron 1.237 de 35.253 (3,51 %) y 9 de 668 (1,35 %), respectivamente; no son casos de fraude confirmados.
 - Sin etiquetas de fraude reales: no se calculan precisión, recall ni tasa de falsos positivos para esta elección.
 
 ## ¿Qué problema resuelve y cómo lo hace?
@@ -217,7 +217,7 @@ El enlace fue proporcionado por un integrante del equipo para la entrega académ
 
 ## Limitaciones declaradas
 
-- Los datos son sintéticos y el detector se evalúa contra el fraude que el propio simulador inyecta; eso mide
+- Las métricas de detección se obtienen de datos sintéticos y alteraciones que el propio simulador inyecta; eso mide
   consistencia interna, no validez contra datos reales.
 - La cadena de hashes detecta alteraciones, pero no protege contra un atacante que reescriba toda la base y
   recalcule los hashes. Para producción se necesitaría firma digital y anclaje externo.
