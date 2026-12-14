@@ -1,6 +1,6 @@
 # AuditaActas | Conteo y auditoría estadística de actas electorales
 
-> **En 30 segundos:** AuditaActas es una aplicación de escritorio en C# y .NET 8 que permite registrar actas electorales **simuladas**, validar sus datos, comprobar modificaciones posteriores mediante hashes SHA-256, calcular totales por recinto, municipio y departamento, y señalar resultados estadísticamente atípicos para revisión humana. **No prueba fraude, no audita actas reales del OEP y no reemplaza a los sistemas electorales oficiales.**
+> **En 30 segundos:** AuditaActas es una aplicación de escritorio en C# y .NET 8 que permite registrar actas electorales **simuladas y resultados públicos reales por mesa**, validar sus datos, comprobar modificaciones posteriores mediante hashes SHA-256, calcular totales por recinto, municipio y departamento, y señalar resultados estadísticamente atípicos para revisión humana. **No prueba fraude, no autentica las actas originales del OEP y no reemplaza a los sistemas electorales oficiales.**
 
 **Proyecto académico:** Ingeniería en Sistemas, UNIFRANZ Cochabamba · Probabilidad y Estadística (P2) · Docente registrado: Ing. Diego Cárdenas.
 
@@ -17,7 +17,14 @@
 | 7. Presentación y defensa | [Presentación final PPTX](docs/final/Defensa_Actas_Bajo_Lupa.pptx), [guion](docs/10-guion-demo.md) |
 | 8. Aportes individuales | [Tres informes con evidencias y PDF](docs/aportes/) |
 
-**Moodle:** cada integrante entrega el enlace de este repositorio y su propio informe individual. El proyecto trabaja con actas simuladas; no afirma fraude. No publicar credenciales, bases de usuarios ni información privada.
+**Moodle:** cada integrante entrega el enlace de este repositorio y su propio informe individual. El proyecto trabaja con actas simuladas y una prueba funcional sobre resultados públicos por mesa; no afirma fraude. No publicar credenciales, bases de usuarios ni información privada.
+
+## Prueba con votos reales — Bolivia 2025, segunda vuelta
+
+- **35.253 mesas**, 7.936.515 habilitados y 6.771.811 votos emitidos (ámbito mundial). La base de demostración de Sacaba contiene 668 mesas.
+- [CSV completo](datos/reales/bolivia_2025_2v_mundial.csv) · [CSV de Sacaba](datos/reales/bolivia_2025_2v_sacaba.csv) · [Procedimiento y fuentes](docs/final/Prueba_Eleccion_Real_2025.md).
+- Prueba reproducible: `dotnet run --project src/AuditaActas.Evidencia`. Se generan bases SQLite, CSV reimportado y reportes de alertas utilizando los mismos servicios de la aplicación.
+- Sin etiquetas de fraude reales: no se calculan precisión, recall ni tasa de falsos positivos para esta elección.
 
 ## ¿Qué problema resuelve y cómo lo hace?
 
@@ -28,7 +35,7 @@
 | ¿Cómo funciona? | Generar/importar actas → Validar → Verificar integridad → Computar → Detectar anomalías → Exportar. |
 | ¿Quién lo usa? | Operador, Auditor y Administrador en un entorno académico local. |
 | ¿Qué produce? | Totales electorales, alertas explicadas y un reporte CSV de actas para revisión humana. |
-| ¿Qué límites tiene? | Trabaja con datos simulados: una alerta no prueba fraude y las métricas no están validadas con actas reales. |
+| ¿Qué límites tiene? | Una alerta no prueba fraude; las métricas de detección se evaluaron exclusivamente con datos sintéticos etiquetados. |
 
 ## Observaciones del docente y próximos pasos
 
@@ -37,7 +44,7 @@ Según el equipo, el **jueves 26 de noviembre de 2026** el docente indicó prese
 1. **Complementar la investigación** con elecciones departamentales bolivianas y/o elecciones de otros países, **analizando sus resultados** con fuentes oficiales.
 2. **Ordenar el README** para explicar a primera vista de qué trata el proyecto.
 
-El visto bueno es una retroalimentación verbal reportada por el equipo, **no una constancia escrita de aprobación final**. La investigación se realizará primero como análisis documental; **no significa que el software haya auditado actas oficiales**.
+El visto bueno es una retroalimentación verbal reportada por el equipo, **no una constancia escrita de aprobación final**. La investigación documental se complementa con la prueba funcional de resultados oficiales publicados por mesa, sin autenticar las actas originales.
 
 **Refuerzo para la defensa:** [Guía de Probabilidad y Estadística con fórmulas, cálculos manuales y gráficos](docs/13-refuerzo-probabilidad-estadistica.md).
 

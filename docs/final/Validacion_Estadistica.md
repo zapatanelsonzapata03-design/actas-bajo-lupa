@@ -56,6 +56,10 @@ Como ejercicio adicional calculado a partir de la matriz, un intervalo Wilson ap
 
 El proyecto documenta fuentes institucionales de Bolivia (Cochabamba 2021), Chile (2021) y México (2024). Los totales agregados son descriptivos, no actas por mesa comparables con el simulador. En Cochabamba, 1.165.226 emitidos / 1.352.936 habilitados ≈86,13 %; el cálculo no constituye una prueba del detector. Ver [fuentes y definiciones](../12-observaciones-docente-y-datos-electorales.md).
 
+## Prueba funcional con resultados reales
+
+La segunda vuelta presidencial boliviana de 2025 incorpora un conjunto público de 35.253 mesas y un subconjunto de Sacaba de 668 mesas. La prueba verifica importación, cómputo, integridad posterior a la importación, persistencia SQLite y exportación; no estima sensibilidad/especificidad por ausencia de etiquetas independientes. [Datos, fuente y ejecución](Prueba_Eleccion_Real_2025.md).
+
 ## Evidencia y reproducibilidad
 
 Ejecutar `dotnet run --project src/AuditaActas.Evidencia` desde raíz. [CI 10/12/2026](https://github.com/zapatanelsonzapata03-design/actas-bajo-lupa/actions/runs/48623412116) confirma 56 pruebas, compilación sin advertencias ni errores y generación exitosa del reporte. Consultar [fórmulas explicadas](../13-refuerzo-probabilidad-estadistica.md), [pruebas](../06-pruebas.md) y [evidencia original](../evidencias/).

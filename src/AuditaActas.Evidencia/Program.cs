@@ -206,6 +206,10 @@ foreach (var rol in Enum.GetValues<RolUsuario>())
 }
 
 // ---------------------------------------------------------------------------
+Seccion("Prueba funcional con resultados reales de Bolivia 2025 (segunda vuelta)");
+AuditaActas.Evidencia.PruebaEleccionReal.Ejecutar(raiz, Veredicto);
+
+// ---------------------------------------------------------------------------
 Seccion("Resultado final");
 informe.AppendLine();
 if (fallos.Count == 0)
