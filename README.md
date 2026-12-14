@@ -13,7 +13,7 @@
 | 3. Manual de usuario | [Manual actualizado](docs/09-manual-usuario.md) y [seguridad](docs/14-inicio-sesion-y-seguridad.md) |
 | 4. Manual técnico | [Manual técnico consolidado](docs/final/Manual_Tecnico.md) |
 | 5. Validación estadística | [Informe final](docs/final/Validacion_Estadistica.md), [evidencia](docs/evidencias/) |
-| 6. Video comercial | [Video: estado y acceso](docs/final/Video_Comercial.md) |
+| 6. Video comercial | [Video comercial (4:54)](docs/videos/Video_Comercial_Actas_Bajo_Lupa.mp4) · [Ficha](docs/final/Video_Comercial.md) |
 | 7. Presentación y defensa | [Presentación final PPTX](docs/final/Defensa_Actas_Bajo_Lupa.pptx), [guion](docs/10-guion-demo.md) |
 | 8. Aportes individuales | [Tres informes con evidencias y PDF](docs/aportes/) |
 
